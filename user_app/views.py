@@ -1,11 +1,13 @@
 from django.shortcuts import render
 from django.views.generic import View
 from user_app.models import Pateintmodel
+from user_app.forms import Patientform
 # Create your views here.
 
 class Createview(View):
     def get(self,request):
-        return render(request,"create.html")
+        form = Patientform()
+        return render(request,"create.html",{"form":form})
     
     def post(self,request):
         print(request.POST)
@@ -14,7 +16,8 @@ class Createview(View):
                                     disease=request.POST.get('disease'),
                                     doctor_name=request.POST.get('doctor_name'),
                                     admission_date=request.POST.get('admission_date'))
-        return render(request,"create.html")
+        form =Patientform
+        return render(request,"create.html",{"form":form})
 
 class Readview(View):
     def get(self,request):
