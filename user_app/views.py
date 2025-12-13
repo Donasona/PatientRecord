@@ -19,10 +19,10 @@ class Createview(View):
         form =Patientform
         return render(request,"create.html",{"form":form})
 
-class Readview(View):
-    def get(self,request):
-        data = Pateintmodel.objects.all()
-        return render(request,"read.html",{'data':data})
+# class Readview(View):
+#     def get(self,request):
+#         data = Pateintmodel.objects.all()
+#         return render(request,"read.html",{'data':data})
     
 class Updateview(View):
     def get(self,request,**kwargs):
